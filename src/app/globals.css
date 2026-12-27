@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the chosen theme, not only the device setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens, taken from the Videmy reference:
+ * charcoal for actions and dark cards, lime for highlights, warm-grey cards,
+ * a pale sky gradient behind hero panels, General Sans at medium weight.
+ * Light by default, dark when the device asks for it.
+ */
+:root {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f2f0;
+  --ink: #1d1c1f;
+  --ink-2: #3a383d;
+  --muted: #6e6b73;
+  --line: #ebe9e6;
+  --line-strong: #dad7d2;
+  /* primary action: charcoal pill */
+  --brand: #2e2b30;
+  --brand-hover: #47444b;
+  --brand-ink: #ffffff;
+  --brand-soft: #f4f2f0;
+  --brand-deep: #2e2b30;
+  /* highlight */
+  --lime: #e7f056;
+  --lime-hover: #dce84a;
+  --lime-ink: #2e2b30;
+  --lime-soft: #f5f8c8;
+  --charcoal: #39373c;
+  --sky-from: #d2def3;
+  --sky-to: #eef3f7;
+  --glow: #e7f056;
+  --ok: #17905a;
+  --ok-soft: #e4f5ec;
+  --bad: #d23f4b;
+  --bad-soft: #fdecee;
+  --flag: #b86f05;
+  --flag-soft: #fff3df;
+  --night: #2e2b30;
+  --footer: #39373c;
+  --glow-sky: rgb(190 210 240 / 0.75);
+  color-scheme: light;
+}
+
+/* Dark theme: set on <html data-theme="dark"> by the theme script in the root layout (follows the device until the visitor picks) */
+:root[data-theme="dark"] {
+  --canvas: #141316;
+  --surface: #1c1b1f;
+  --surface-2: #232226;
+  --ink: #f1f0ee;
+  --ink-2: #d1cfd4;
+  --muted: #9e9ba3;
+  --line: #2c2a2f;
+  --line-strong: #3b393f;
+  --brand: #e7f056;
+  --brand-hover: #f0f77a;
+  --brand-ink: #1d1c1f;
+  --brand-soft: #2a292d;
+  --brand-deep: #1d1c1f;
+  --lime: #e7f056;
+  --lime-hover: #f0f77a;
+  --lime-ink: #1d1c1f;
+  --lime-soft: #34361a;
+  --charcoal: #34333a;
+  --sky-from: #1e2433;
+  --sky-to: #17181c;
+  --ok: #4fd497;
+  --ok-soft: #10291e;
+  --bad: #ff7d87;
+  --bad-soft: #3a161b;
+  --flag: #f4b552;
+  --flag-soft: #33250c;
+  --night: #0e0d10;
+  --footer: #1e1d21;
+  --glow-sky: rgb(80 110 170 / 0.28);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-lime: var(--lime);
+  --color-lime-hover: var(--lime-hover);
+  --color-lime-ink: var(--lime-ink);
+  --color-lime-soft: var(--lime-soft);
+  --color-charcoal: var(--charcoal);
+  --color-glow: var(--glow);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-flag: var(--flag);
+  --color-flag-soft: var(--flag-soft);
+  --color-night: var(--night);
+  --font-sans: var(--font-general), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-general), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Headings in the reference are medium weight with tight tracking, never bold. */
+h1, h2, h3, .font-display {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--lime) 70%, transparent);
+  color: var(--lime-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Shared building blocks: pill buttons, warm-grey cards */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition duration-150 select-none active:scale-[.98] disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-brand-ink hover:bg-brand-hover;
+}
+@utility btn-lime {
+  @apply btn bg-lime text-lime-ink hover:bg-lime-hover;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2;
+}
+@utility btn-danger {
+  @apply btn bg-bad text-white hover:opacity-90;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility eyebrow {
+  @apply text-xs font-medium tracking-[.02em];
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-2;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+.timer-critical {
+  animation: pulse-soft 1s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise .5s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-critical, .rise { animation: none; }
+}
+
+dialog::backdrop {
+  background: rgb(29 28 31 / 0.45);
+  backdrop-filter: blur(3px);
+}
+
+/* Pale sky panel behind the hero and feature sections */
+.sky {
+  background: linear-gradient(180deg, var(--sky-from) 0%, var(--sky-to) 75%, var(--canvas) 100%);
+}
+
+/* Dark charcoal panel (banners, highlighted cards). Name kept so older markup still works. */
+.brand-gradient {
+  background: var(--charcoal);
+}
+
+/* Lime icon tile, tilted slightly, as used inline in the reference headlines */
+.tile {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--lime);
+  color: var(--lime-ink);
+  box-shadow: 0 0 0 3px var(--canvas), 0 6px 14px -6px rgb(0 0 0 / 0.25);
+}
+
+.dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, currentColor 18%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Landing footer: charcoal panel with a large wordmark (the smoke-ring shader sits behind the call to action) */
+.footer-panel {
+  background: var(--footer);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+.footer-wordmark {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0.02) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft glows for plain landing sections (the framed panels use WebGL shaders, see ShaderBackdrop). Place inside a `relative isolate` parent. */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.glow-sky {
+  background: radial-gradient(closest-side, var(--glow-sky), transparent);
+  filter: blur(24px);
+}
+
+/* Warm panel for framed sections */
+.warm-panel {
+  background: linear-gradient(180deg, var(--surface-2) 0%, color-mix(in oklab, var(--surface-2) 55%, var(--canvas)) 100%);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}

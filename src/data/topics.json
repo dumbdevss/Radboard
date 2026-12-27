@@ -1,0 +1,212 @@
+[
+  {
+    "id": "pelvic-gynae",
+    "name": "Pelvic anatomy, hormones and gynaecological ultrasound",
+    "short": "Gynae & pelvis",
+    "subject": "modalities"
+  },
+  {
+    "id": "early-pregnancy",
+    "name": "Early pregnancy and abortion",
+    "short": "Early pregnancy",
+    "subject": "modalities"
+  },
+  {
+    "id": "obstetric-us",
+    "name": "Fetal and obstetric ultrasound",
+    "short": "Obstetric US",
+    "subject": "modalities"
+  },
+  {
+    "id": "abdominal-us",
+    "name": "Abdominal ultrasound: liver, gallbladder and pancreas",
+    "short": "Abdominal US",
+    "subject": "modalities"
+  },
+  {
+    "id": "us-physics",
+    "name": "Ultrasound physics, artifacts and safety",
+    "short": "US physics",
+    "subject": "modalities"
+  },
+  {
+    "id": "mammography",
+    "name": "Mammography",
+    "short": "Mammography",
+    "subject": "modalities"
+  },
+  {
+    "id": "mri",
+    "name": "Magnetic resonance imaging (MRI)",
+    "short": "MRI",
+    "subject": "modalities"
+  },
+  {
+    "id": "ct",
+    "name": "Computed tomography (CT)",
+    "short": "CT",
+    "subject": "modalities"
+  },
+  {
+    "id": "xray-equipment",
+    "name": "X-ray equipment, image quality and film processing",
+    "short": "X-ray equipment",
+    "subject": "modalities"
+  },
+  {
+    "id": "procedures-safety",
+    "name": "Radiographic procedures, contrast media, patient care and radiation safety",
+    "short": "Procedures & safety",
+    "subject": "modalities"
+  },
+  {
+    "id": "pathology",
+    "name": "Pathology and general imaging",
+    "short": "Pathology",
+    "subject": "modalities"
+  },
+  {
+    "id": "proc-film",
+    "name": "Film, intensifying screens and the latent image",
+    "short": "Film & screens",
+    "subject": "processes"
+  },
+  {
+    "id": "proc-processing",
+    "name": "Film processing, darkroom and automatic processors",
+    "short": "Processing",
+    "subject": "processes"
+  },
+  {
+    "id": "proc-digital",
+    "name": "Computed and digital radiography",
+    "short": "CR & DR",
+    "subject": "processes"
+  },
+  {
+    "id": "proc-quality",
+    "name": "Image quality, sensitometry and artefacts",
+    "short": "Image quality",
+    "subject": "processes"
+  },
+  {
+    "id": "proc-display",
+    "name": "Image display, storage, PACS and printing",
+    "short": "Display & PACS",
+    "subject": "processes"
+  },
+  {
+    "id": "proc-cross",
+    "name": "CT, ultrasound and cross-sectional imaging",
+    "short": "CT & ultrasound",
+    "subject": "processes"
+  },
+  {
+    "id": "path-general",
+    "name": "General pathology and disease processes",
+    "short": "General pathology",
+    "subject": "pathology"
+  },
+  {
+    "id": "path-chest",
+    "name": "Chest and cardiovascular pathology",
+    "short": "Chest & heart",
+    "subject": "pathology"
+  },
+  {
+    "id": "path-skeletal",
+    "name": "Skeletal and joint pathology",
+    "short": "Bones & joints",
+    "subject": "pathology"
+  },
+  {
+    "id": "path-gi",
+    "name": "Gastrointestinal, liver and biliary pathology",
+    "short": "GI & liver",
+    "subject": "pathology"
+  },
+  {
+    "id": "path-gu",
+    "name": "Urinary and reproductive pathology",
+    "short": "Urinary & reproductive",
+    "subject": "pathology"
+  },
+  {
+    "id": "path-cns",
+    "name": "Head, neck and central nervous system",
+    "short": "Head & CNS",
+    "subject": "pathology"
+  },
+  {
+    "id": "path-signs",
+    "name": "Radiological signs and patterns",
+    "short": "Signs & patterns",
+    "subject": "pathology"
+  },
+  {
+    "id": "rt-physics",
+    "name": "Radiation physics and dosimetry",
+    "short": "Physics & dosimetry",
+    "subject": "radiotherapy"
+  },
+  {
+    "id": "rt-equipment",
+    "name": "Treatment equipment: linacs, simulators and brachytherapy",
+    "short": "Equipment",
+    "subject": "radiotherapy"
+  },
+  {
+    "id": "rt-planning",
+    "name": "Treatment planning, immobilisation and delivery",
+    "short": "Planning & delivery",
+    "subject": "radiotherapy"
+  },
+  {
+    "id": "rt-biology",
+    "name": "Radiobiology, oncology and side effects",
+    "short": "Radiobiology & oncology",
+    "subject": "radiotherapy"
+  },
+  {
+    "id": "rt-protection",
+    "name": "Radiation protection and nuclear medicine",
+    "short": "Protection & nuclear med",
+    "subject": "radiotherapy"
+  },
+  {
+    "id": "tech-limbs",
+    "name": "Upper and lower limb, shoulder and pelvis",
+    "short": "Limbs & pelvis",
+    "subject": "technique"
+  },
+  {
+    "id": "tech-spine",
+    "name": "Spine",
+    "short": "Spine",
+    "subject": "technique"
+  },
+  {
+    "id": "tech-skull",
+    "name": "Skull, face, sinuses and dental",
+    "short": "Skull & face",
+    "subject": "technique"
+  },
+  {
+    "id": "tech-chest",
+    "name": "Chest and abdomen",
+    "short": "Chest & abdomen",
+    "subject": "technique"
+  },
+  {
+    "id": "tech-contrast",
+    "name": "Contrast studies and special investigations",
+    "short": "Contrast & specials",
+    "subject": "technique"
+  },
+  {
+    "id": "tech-general",
+    "name": "General technique, patient care, anatomy and professional practice",
+    "short": "General & patient care",
+    "subject": "technique"
+  }
+]

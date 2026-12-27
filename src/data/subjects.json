@@ -1,0 +1,37 @@
+[
+  {
+    "id": "modalities",
+    "name": "Radiographic Imaging Modalities",
+    "short": "Imaging Modalities",
+    "image": "/images/ct-scanner.jpg",
+    "blurb": "Ultrasound, CT, MRI, mammography and the physics behind them."
+  },
+  {
+    "id": "processes",
+    "name": "Radiographic Imaging Processes",
+    "short": "Imaging Processes",
+    "image": "/images/workstation.jpg",
+    "blurb": "Film and screens, processing, CR/DR, image quality and PACS."
+  },
+  {
+    "id": "pathology",
+    "name": "Radiographic Pathology and Pattern Recognition",
+    "short": "Pathology & Patterns",
+    "image": "/images/chest-xray.jpg",
+    "blurb": "Disease processes and the signs they leave on an image."
+  },
+  {
+    "id": "radiotherapy",
+    "name": "Radiation Therapy and Equipment",
+    "short": "Radiotherapy",
+    "image": "/images/linac.jpg",
+    "blurb": "Linacs, planning, dosimetry, radiobiology and protection."
+  },
+  {
+    "id": "technique",
+    "name": "Radiographic Techniques and Special Investigations",
+    "short": "Technique & Specials",
+    "image": "/images/pelvis-xray.jpg",
+    "blurb": "Positioning, projections, contrast studies and special procedures."
+  }
+]
