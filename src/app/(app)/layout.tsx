@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { AppHeader, AppHeaderSkeleton, AppSidebar, AppSidebarSkeleton } from "@/components/AppHeader";
 import { GuestProvider } from "@/components/GuestProvider";
+import { PageSkeleton, PaidGate } from "@/components/PaidGate";
 import { getGuest } from "@/lib/session";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
@@ -14,7 +15,11 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <Suspense fallback={<AppHeaderSkeleton />}>
             <AppHeader />
           </Suspense>
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            <Suspense fallback={<PageSkeleton />}>
+              <PaidGate>{children}</PaidGate>
+            </Suspense>
+          </main>
         </div>
       </div>
     </GuestProvider>

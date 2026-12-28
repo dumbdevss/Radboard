@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { EndSessionButton } from "@/components/EndSessionButton";
+import { SignOutButton } from "@/components/SignOutButton";
 import { useGuest } from "@/components/GuestProvider";
 import { Icon, type IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
@@ -74,10 +74,8 @@ export function AppSidebar() {
               <p className="font-mono text-[11px] text-white/70">{guest.id}</p>
             </div>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-white/75">Guest session saved in this browser.</p>
-          <EndSessionButton
-            guest={guest}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm font-medium transition hover:bg-white/20"
+          {guest.email && <p className="mt-3 truncate text-xs text-white/75">{guest.email}</p>}
+          <SignOutButton className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm font-medium transition hover:bg-white/20"
           />
         </div>
       )}
@@ -85,7 +83,7 @@ export function AppSidebar() {
   );
 }
 
-/** Top bar: the only navigation on small screens, the guest chip on large ones. */
+/** Top bar: the only navigation on small screens, the account menu on small screens. */
 export function AppHeader() {
   const guest = useGuest();
   const pathname = usePathname();
@@ -125,7 +123,7 @@ export function AppHeader() {
                 <div className="border-b border-line p-4">
                   <p className="font-medium">{guest.name}</p>
                   <p className="font-mono text-sm text-muted">{guest.id}</p>
-                  <p className="mt-1 text-xs text-muted">Guest session saved in this browser.</p>
+                  {guest.email && <p className="mt-1 truncate text-xs text-muted">{guest.email}</p>}
                 </div>
                 <div className="p-2">
                   {links.map((l) => (
@@ -140,9 +138,7 @@ export function AppHeader() {
                   ))}
                 </div>
                 <div className="border-t border-line p-2">
-                  <EndSessionButton
-                    guest={guest}
-                    className="flex w-full items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-bad hover:bg-bad-soft"
+                  <SignOutButton className="flex w-full items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-bad hover:bg-bad-soft"
                   />
                 </div>
               </div>

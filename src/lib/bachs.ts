@@ -55,7 +55,7 @@ export interface CheckoutSession {
   charge?: { status?: string } | null;
 }
 
-export function createCheckout(input: { reference: string; guestId: string; successUrl: string; cancelUrl: string }) {
+export function createCheckout(input: { reference: string; userId: string; candidate: string; successUrl: string; cancelUrl: string }) {
   return call<CheckoutSession>("/v1/checkout-sessions", {
     method: "POST",
     headers: { "Idempotency-Key": randomUUID() },
@@ -65,7 +65,7 @@ export function createCheckout(input: { reference: string; guestId: string; succ
       success_url: input.successUrl,
       cancel_url: input.cancelUrl,
       expires_in_minutes: 60,
-      metadata: { product: PRODUCT, guest_id: input.guestId },
+      metadata: { product: PRODUCT, user_id: input.userId, candidate: input.candidate },
     }),
   });
 }
@@ -79,8 +79,12 @@ export function getCheckout(id: string) {
 
 export type Outcome = "paid" | "pending" | "failed" | "expired" | "open";
 
-/** Paid means completed, succeeded, our product, and at least the full price in naira. */
-export function outcomeOf(s: CheckoutSession): Outcome {
+/**
+ * Paid means completed, succeeded, our product, at least the full price in naira and, when userId is
+ * given, started by that account (its id is in the checkout metadata).
+ */
+export function outcomeOf(s: CheckoutSession, userId?: string): Outcome {
+  if (userId && s.metadata?.user_id !== userId) return "open";
   const chargeOk = !s.charge?.status || ["succeeded", "accepted", "overpaid"].includes(s.charge.status);
   const amountOk = s.currency === site.price.currency && Number(s.amount) >= Number(site.price.amount);
   if (s.status === "completed" && s.payment_status === "succeeded" && chargeOk && amountOk && s.metadata?.product === PRODUCT) return "paid";

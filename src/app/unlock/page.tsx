@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Glyph, type GlyphName } from "@/components/Glyph";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { CHECKOUT_COOKIE, accessConfigured } from "@/lib/access";
+import { SignOutButton } from "@/components/SignOutButton";
+import { getAccount } from "@/lib/account";
 import { bachsConfigured, bachsMode } from "@/lib/bachs";
 import { scorableQuestions, subjects } from "@/lib/bank";
-import { getGuest } from "@/lib/session";
 import { site } from "@/lib/site";
+import { latestCheckoutId } from "@/lib/unlock";
 import { checkPayment, startCheckout } from "./actions";
 
 export const metadata: Metadata = { title: "Unlock the CBT" };
@@ -21,9 +22,9 @@ const MESSAGES: Record<string, { tone: "info" | "bad"; text: string }> = {
   pending: { tone: "info", text: "Your payment is still processing. Give it a minute, then check again." },
   open: { tone: "info", text: "We haven't received the payment yet. If you've just paid, wait a moment and check again." },
   expired: { tone: "info", text: "That checkout expired before it was paid. Start a new one below." },
-  mismatch: { tone: "bad", text: "We couldn't match that payment to this browser. Use the browser you paid from, or contact support with your payment reference." },
+  mismatch: { tone: "bad", text: "We couldn't match that payment to your account. Sign in with the account you paid from, or contact support with your payment reference." },
   error: { tone: "bad", text: "We couldn't reach the payment service. Please try again in a moment." },
-  unconfigured: { tone: "bad", text: "Payments aren't set up on this server yet (missing Bachs or access keys)." },
+  unconfigured: { tone: "bad", text: "Payments aren't set up on this server yet (missing Bachs keys)." },
 };
 
 const perks: { icon: GlyphName; text: string }[] = [
@@ -31,28 +32,31 @@ const perks: { icon: GlyphName; text: string }[] = [
   { icon: "checklist", text: "Fluid tests: your own marking, explanation, timer and subject rules" },
   { icon: "sparkle", text: "Smart coach suggestions from your own results" },
   { icon: "exam", text: "Explanations, textbook references and source papers for every answer" },
-  { icon: "chart", text: "Scores, topic mastery and progress saved in this browser" },
+  { icon: "chart", text: "Scores, topic mastery and progress tracking" },
 ];
 
 async function UnlockPanel({ searchParams }: { searchParams: PageProps<"/unlock">["searchParams"] }) {
-  const [guest, params, store] = await Promise.all([getGuest(), searchParams, cookies()]);
-  const pending = !!store.get(CHECKOUT_COOKIE)?.value;
-  const ready = bachsConfigured() && accessConfigured();
+  const [account, params] = await Promise.all([getAccount(), searchParams]);
+  if (!account) redirect("/sign-in?next=/unlock");
+  if (account.paid) redirect("/dashboard");
+  const pending = !!(await latestCheckoutId(account.userId).catch(() => null));
+  const ready = bachsConfigured();
   const status = !ready ? MESSAGES.unconfigured : typeof params.status === "string" ? MESSAGES[params.status] : undefined;
-  const firstName = guest?.name.split(" ")[0] ?? "there";
+  const firstName = account.name.split(" ")[0] || "there";
 
   return (
     <div className="rounded-2xl bg-surface-2 p-2">
       <div className="rounded-xl bg-charcoal p-7 text-white">
         <p className="text-sm text-white/70">One payment · no subscription</p>
         <p className="mt-2 text-6xl font-medium tracking-[-0.04em]">{site.price.label}</p>
-        <p className="mt-2 text-sm text-white/70">Unlocks the full CBT in this browser.</p>
+        <p className="mt-2 text-sm text-white/70">Unlocks the full CBT on your account, on any device.</p>
       </div>
 
       <div className="p-5 sm:p-6">
         <p className="text-sm text-ink-2">
-          Hi {firstName}, your candidate number is <span className="font-mono">{guest?.id}</span>.
+          Hi {firstName}, your candidate number is <span className="font-mono">{account.candidateNumber}</span>.
         </p>
+        <p className="mt-1 truncate text-xs text-muted">Signed in as {account.email}</p>
 
         {status && (
           <p
@@ -81,6 +85,7 @@ async function UnlockPanel({ searchParams }: { searchParams: PageProps<"/unlock"
           Secure checkout hosted by Bachs: card or bank transfer. Card details never touch {site.name}.
           {ready && bachsMode() === "sandbox" && <span className="mt-1 block font-medium text-flag">Sandbox mode: no real money is taken.</span>}
         </p>
+        <SignOutButton className="mx-auto mt-3 flex items-center gap-1.5 text-xs text-muted hover:text-ink" />
       </div>
     </div>
   );

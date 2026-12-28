@@ -44,7 +44,7 @@ function ResultsFor({ guestId, attemptId }: { guestId: string; attemptId: string
     return (
       <div className="mx-auto max-w-md px-6 py-24 text-center">
         <h1 className="text-4xl">Result not found</h1>
-        <p className="mt-3 text-muted">This result isn&apos;t saved in this browser for your guest session.</p>
+        <p className="mt-3 text-muted">This result isn&apos;t saved in this browser. Results stay in the browser where the paper was sat.</p>
         <Link href="/dashboard" className="btn-primary mt-8">
           Back to dashboard
         </Link>

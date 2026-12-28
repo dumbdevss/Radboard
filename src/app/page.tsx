@@ -31,15 +31,15 @@ const pathImages: Record<string, string[]> = {
 const faqs = [
   {
     q: "How much does it cost?",
-    a: `${site.price.label}, paid once through Bachs by card or bank transfer. It unlocks every subject, mode and question in the browser you pay from. There's no subscription.`,
+    a: `${site.price.label}, paid once through Bachs by card or bank transfer. It unlocks every subject, mode and question on your account, on any device you sign in from. There's no subscription.`,
   },
   {
     q: "Do I need an account?",
-    a: "No. When you start, we create a guest session and store it in a cookie in your browser. As long as that cookie is there, you stay signed in on that browser.",
+    a: "Yes, a free one: just your name, email and a password. It gives you a candidate number and keeps your paid access, so you can sign in from any phone or laptop.",
   },
   {
     q: "Where is my progress saved?",
-    a: "On your device, in this browser. If you clear your cookies or site data, or switch browser or phone, you start again with a new guest session.",
+    a: "Your scores and history are saved in the browser you practise on, under your candidate number. Your account and paid access are stored securely on our servers. If you clear your site data or switch device, sign in again: access stays, but past scores from the other browser don't come with you yet.",
   },
   {
     q: "Where do the questions and answers come from?",
@@ -114,7 +114,7 @@ export default function LandingPage() {
       small: "Answers as you go",
       points: ["Instant answer after each question", "Explanation and textbook reference", "Pick any subject or topic", "Retry the ones you missed"],
       cta: "Start studying",
-      href: "/start?next=/setup",
+      href: "/sign-up?next=/setup",
     },
     {
       title: "Mock Exam",
@@ -123,7 +123,7 @@ export default function LandingPage() {
       small: "60 seconds per question",
       points: ["Countdown timer and navigator", "Flag for review, jump around", "Score and topic breakdown", "Full answer review at the end", "Keyboard shortcuts"],
       cta: "Sit a mock exam",
-      href: "/start",
+      href: "/sign-up",
       featured: true,
     },
     {
@@ -133,7 +133,7 @@ export default function LandingPage() {
       small: "10 to all questions",
       points: ["Set marking and explanation rules", "Mix subjects evenly or by size", "Only unseen or only missed", "Smart coach suggestions"],
       cta: "Build a paper",
-      href: "/start?next=/setup",
+      href: "/sign-up?next=/setup",
     },
   ];
 
@@ -153,7 +153,10 @@ export default function LandingPage() {
                 <a href="#faq" className="hover:text-ink">FAQ</a>
               </nav>
               <ThemeToggle className="ml-auto" />
-              <Link href="/start" className="btn-primary -ml-3">
+              <Link href="/sign-in" className="-ml-2 hidden rounded-full px-4 py-2 text-sm font-medium text-ink-2 hover:text-ink sm:inline-flex">
+                Sign in
+              </Link>
+              <Link href="/sign-up" className="btn-primary -ml-3">
                 <Icon name="user" className="size-4" /> Get started
               </Link>
             </header>
@@ -178,7 +181,7 @@ export default function LandingPage() {
                 A computer-based test that feels like exam day: timed papers, instant scores and an explanation for every answer.
               </p>
               <div data-hero className="mt-8">
-                <Link href="/start" className="btn-primary px-7 py-3.5 text-[15px]">
+                <Link href="/sign-up" className="btn-primary px-7 py-3.5 text-[15px]">
                   Start Practising
                 </Link>
               </div>
@@ -227,7 +230,7 @@ export default function LandingPage() {
                 <Image data-parallax src="/images/demo-laptop.jpg" alt="A student practising on a laptop" fill sizes="(min-width: 1024px) 1000px, 95vw" className="scale-110 object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#1d1c1f]/25" />
                 <Link
-                  href="/start"
+                  href="/sign-up"
                   className="absolute top-1/2 left-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full bg-lime py-2 pr-5 pl-2 text-[15px] font-medium whitespace-nowrap text-lime-ink shadow-lg transition-[scale] hover:scale-105"
                 >
                   <span className="grid size-8 place-items-center rounded-full bg-[#2e2b30] text-lime">
@@ -283,7 +286,7 @@ export default function LandingPage() {
                 </p>
               </Link>
             ))}
-            <Link href="/start" className="group flex min-h-64 flex-col rounded-2xl bg-charcoal p-6 text-white shadow-[0_30px_60px_-30px_rgb(46_43_48/.6)]">
+            <Link href="/sign-up" className="group flex min-h-64 flex-col rounded-2xl bg-charcoal p-6 text-white shadow-[0_30px_60px_-30px_rgb(46_43_48/.6)]">
               <span className="grid size-12 place-items-center rounded-xl bg-white text-[#2e2b30] transition-colors group-hover:bg-lime">
                 <Icon name="arrowUpRight" className="size-5" />
               </span>
@@ -292,7 +295,7 @@ export default function LandingPage() {
             </Link>
           </div>
           <div data-reveal className="mt-10 text-center">
-            <Link href="/start?next=/setup" className="btn-primary px-7 py-3">
+            <Link href="/sign-up?next=/setup" className="btn-primary px-7 py-3">
               Build a custom paper
             </Link>
           </div>
@@ -411,7 +414,7 @@ export default function LandingPage() {
               <p className="mx-auto mt-5 max-w-xl text-[17px] text-white/70">
                 {total.toLocaleString("en-US")} real past questions, explained. Your first paper takes less than a minute to start.
               </p>
-              <Link href="/start" className="btn-lime mt-9 px-7 py-3.5 text-[15px] shadow-[0_18px_40px_-12px_rgb(231_240_86/.45)]">
+              <Link href="/sign-up" className="btn-lime mt-9 px-7 py-3.5 text-[15px] shadow-[0_18px_40px_-12px_rgb(231_240_86/.45)]">
                 Start Practising
               </Link>
             </div>
@@ -455,7 +458,7 @@ export default function LandingPage() {
                 <p className="text-lg font-medium">Help</p>
                 <ul className="mt-5 space-y-3.5 text-[15px] text-white/70">
                   <li><a href="#faq" className="transition hover:text-white">FAQs</a></li>
-                  <li><Link href="/start" className="transition hover:text-white">Start a guest session</Link></li>
+                  <li><Link href="/sign-up" className="transition hover:text-white">Create an account</Link></li>
                   <li><a href="#subjects" className="transition hover:text-white">All subjects</a></li>
                 </ul>
               </div>

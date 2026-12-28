@@ -1,27 +1,22 @@
 /**
- * Guest identity, stored in a cookie. The cookie is the login: whoever holds it
- * is that guest. Shared by the proxy, server code and server actions.
+ * The signed-in candidate as client components see it, plus candidate-number helpers.
+ * Accounts live in Neon Auth (see lib/account.ts). Before accounts, a guest cookie was the login;
+ * it is still read once at sign-up so a guest's saved progress carries over to their account.
  */
 
+/** The old guest-login cookie: read at sign-up, then deleted. */
 export const GUEST_COOKIE = "rb_guest";
-/** One year. The proxy pushes the expiry forward on every visit. */
-export const GUEST_MAX_AGE = 60 * 60 * 24 * 365;
 
 export interface Guest {
-  /** Candidate number, e.g. RB-7K3Q-92HD. Also the key for this guest's saved progress. */
+  /** Candidate number, e.g. RB-7K3Q-92HD. Also the key for this candidate's saved progress. */
   id: string;
   name: string;
+  email?: string;
   /** Epoch milliseconds. */
   createdAt: number;
+  /** Has paid the one-off CBT unlock. */
+  paid?: boolean;
 }
-
-export const guestCookieOptions = {
-  httpOnly: true,
-  sameSite: "lax" as const,
-  secure: process.env.NODE_ENV === "production",
-  path: "/",
-  maxAge: GUEST_MAX_AGE,
-};
 
 // Crockford base32 without look-alikes (no I, L, O, U).
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -39,24 +34,13 @@ export function cleanName(raw: unknown): string {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 40);
-  return name || "Guest candidate";
-}
-
-function toBase64Url(text: string) {
-  const bytes = new TextEncoder().encode(text);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return name;
 }
 
 function fromBase64Url(value: string) {
   const b64 = value.replace(/-/g, "+").replace(/_/g, "/");
   const bin = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
   return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
-}
-
-export function encodeGuest(guest: Guest): string {
-  return toBase64Url(JSON.stringify(guest));
 }
 
 export function decodeGuest(value: string | undefined): Guest | null {

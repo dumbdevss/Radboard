@@ -1,36 +1,34 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
-import { GUEST_COOKIE, decodeGuest, guestCookieOptions } from "@/lib/guest";
+import { authConfigured, getAuth } from "@/lib/auth/server";
 
 /**
- * Guest pages need a guest cookie: without one, send the visitor to /start and bring them back
- * afterwards. CBT pages also need paid access: without it, send them to /unlock to pay.
- * An active guest's cookie expiry is pushed forward on every visit.
+ * Signed-in pages. Neon Auth's middleware checks (and refreshes) the session and sends signed-out
+ * visitors to /sign-in; we add ?next= so they come back to the page they wanted.
+ * Paid access is checked in the (app) and (cbt) layouts, which read the account from the database.
  */
-export function proxy(request: NextRequest) {
+let neonMiddleware: ((request: NextRequest) => Promise<NextResponse>) | undefined;
+
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const value = request.cookies.get(GUEST_COOKIE)?.value;
+  const next = pathname + search;
 
-  if (!decodeGuest(value)) {
-    const url = new URL("/start", request.url);
-    url.searchParams.set("next", pathname + search);
-    const response = NextResponse.redirect(url);
-    if (value) response.cookies.delete(GUEST_COOKIE);
-    return response;
+  if (!authConfigured()) {
+    const url = new URL("/sign-in", request.url);
+    url.searchParams.set("next", next);
+    return NextResponse.redirect(url);
   }
 
-  const paid = hasAccess(request.cookies.get(ACCESS_COOKIE)?.value);
-  let response: NextResponse;
-  if (pathname === "/unlock" && paid) {
-    response = NextResponse.redirect(new URL("/dashboard", request.url));
-  } else if (pathname !== "/unlock" && !paid) {
-    const url = new URL("/unlock", request.url);
-    url.searchParams.set("next", pathname + search);
-    response = NextResponse.redirect(url);
-  } else {
-    response = NextResponse.next();
+  neonMiddleware ??= getAuth().middleware({ loginUrl: "/sign-in" });
+  const response = await neonMiddleware(request);
+
+  const location = response.headers.get("location");
+  if (location) {
+    const url = new URL(location, request.url);
+    if (url.origin === request.nextUrl.origin && url.pathname === "/sign-in" && !url.searchParams.has("next")) {
+      url.searchParams.set("next", next);
+      response.headers.set("location", url.toString());
+    }
   }
-  response.cookies.set(GUEST_COOKIE, value!, guestCookieOptions);
   return response;
 }
 
