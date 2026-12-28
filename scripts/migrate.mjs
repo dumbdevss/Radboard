@@ -14,7 +14,7 @@ if (!connectionString) {
 }
 
 const sql = await readFile(new URL("../db/schema.sql", import.meta.url), "utf8");
-const client = new pg.Client({ connectionString });
+const client = new pg.Client({ connectionString: connectionString.replace(/([?&])sslmode=(require|prefer|verify-ca)\b/, "$1sslmode=verify-full") });
 await client.connect();
 try {
   await client.query("begin");

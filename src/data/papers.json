@@ -1,111 +1,219 @@
 [
   {
     "code": "A1",
-    "name": "July 2025 · Paper A (Osogbo)"
+    "name": "July 2025 · Paper A (Osogbo)",
+    "school": "UNIOSUN",
+    "place": "Osogbo",
+    "month": "July",
+    "year": 2025,
+    "paper": "Paper A"
   },
   {
     "code": "A2",
-    "name": "July 2025 · Paper A (Nnewi)"
+    "name": "July 2025 · Paper A (Nnewi)",
+    "school": "UNIZIK",
+    "place": "Nnewi",
+    "month": "July",
+    "year": 2025,
+    "paper": "Paper A"
   },
   {
     "code": "B",
-    "name": "July 2025 · Paper B"
+    "name": "July 2025 · Paper B",
+    "month": "July",
+    "year": 2025,
+    "paper": "Paper B"
   },
   {
     "code": "C",
-    "name": "July 2025 · Paper C"
+    "name": "July 2025 · Paper C",
+    "month": "July",
+    "year": 2025,
+    "paper": "Paper C"
   },
   {
     "code": "D",
-    "name": "June 2024 · Resit (UNIZIK Nnewi)"
+    "name": "June 2024 · Resit (UNIZIK Nnewi)",
+    "school": "UNIZIK",
+    "place": "Nnewi",
+    "month": "June",
+    "year": 2024,
+    "sitting": "Resit"
   },
   {
     "code": "E",
-    "name": "July 2024 · BUK"
+    "name": "July 2024 · BUK",
+    "school": "BUK",
+    "place": "Kano",
+    "month": "July",
+    "year": 2024
   },
   {
     "code": "F",
-    "name": "“Section A” 50-question paper"
+    "name": "“Section A” 50-question paper",
+    "paper": "“Section A” 50-question paper"
   },
   {
     "code": "G",
-    "name": "Loose pages"
+    "name": "Loose pages",
+    "paper": "Loose pages"
   },
   {
     "code": "SOK23",
-    "name": "UDUS Sokoto · Jul 2023"
+    "name": "UDUS Sokoto · Jul 2023",
+    "school": "UDUS",
+    "place": "Sokoto",
+    "month": "July",
+    "year": 2023
   },
   {
     "code": "NIR21",
-    "name": "NIR pre-registration (foreign-trained) · Feb 2021"
+    "name": "NIR pre-registration (foreign-trained) · Feb 2021",
+    "school": "NIR",
+    "month": "February",
+    "year": 2021,
+    "sitting": "Pre-registration (foreign-trained)"
   },
   {
     "code": "EVA24",
-    "name": "Evangel University · Oct 2024"
+    "name": "Evangel University · Oct 2024",
+    "school": "Evangel University",
+    "place": "Akaeze",
+    "month": "October",
+    "year": 2024
   },
   {
     "code": "LAG25",
-    "name": "UNILAG · May 2025"
+    "name": "UNILAG · May 2025",
+    "school": "UNILAG",
+    "place": "Lagos",
+    "month": "May",
+    "year": 2025
   },
   {
     "code": "LAG24",
-    "name": "UNILAG · First Professional · Jan 2024"
+    "name": "UNILAG · First Professional · Jan 2024",
+    "school": "UNILAG",
+    "place": "Lagos",
+    "month": "January",
+    "year": 2024,
+    "sitting": "First Professional"
   },
   {
     "code": "MAI24",
-    "name": "UNIMAID Maiduguri · Resit · Apr 2024"
+    "name": "UNIMAID Maiduguri · Resit · Apr 2024",
+    "school": "UNIMAID",
+    "place": "Maiduguri",
+    "month": "April",
+    "year": 2024,
+    "sitting": "Resit"
   },
   {
     "code": "CAL24R",
-    "name": "UNICAL Calabar · Resit · Apr 2024"
+    "name": "UNICAL Calabar · Resit · Apr 2024",
+    "school": "UNICAL",
+    "place": "Calabar",
+    "month": "April",
+    "year": 2024,
+    "sitting": "Resit"
   },
   {
     "code": "CAL24",
-    "name": "UNICAL Calabar · Nov 2024"
+    "name": "UNICAL Calabar · Nov 2024",
+    "school": "UNICAL",
+    "place": "Calabar",
+    "month": "November",
+    "year": 2024
   },
   {
     "code": "CAL25J",
-    "name": "UNICAL Calabar · Jan 2025"
+    "name": "UNICAL Calabar · Jan 2025",
+    "school": "UNICAL",
+    "place": "Calabar",
+    "month": "January",
+    "year": 2025
   },
   {
     "code": "CAL25",
-    "name": "UNICAL Calabar · Apr 2025"
+    "name": "UNICAL Calabar · Apr 2025",
+    "school": "UNICAL",
+    "place": "Calabar",
+    "month": "April",
+    "year": 2025
   },
   {
     "code": "NNE24R",
-    "name": "UNIZIK Nnewi · Resit · Jun 2024"
+    "name": "UNIZIK Nnewi · Resit · Jun 2024",
+    "school": "UNIZIK",
+    "place": "Nnewi",
+    "month": "June",
+    "year": 2024,
+    "sitting": "Resit"
   },
   {
     "code": "NNE24D",
-    "name": "UNIZIK Nnewi · Resit · Dec 2024"
+    "name": "UNIZIK Nnewi · Resit · Dec 2024",
+    "school": "UNIZIK",
+    "place": "Nnewi",
+    "month": "December",
+    "year": 2024,
+    "sitting": "Resit"
   },
   {
     "code": "NNE24A",
-    "name": "UNIZIK Nnewi · Apr 2024"
+    "name": "UNIZIK Nnewi · Apr 2024",
+    "school": "UNIZIK",
+    "place": "Nnewi",
+    "month": "April",
+    "year": 2024
   },
   {
     "code": "NNE25",
-    "name": "UNIZIK Nnewi · Jul 2025"
+    "name": "UNIZIK Nnewi · Jul 2025",
+    "school": "UNIZIK",
+    "place": "Nnewi",
+    "month": "July",
+    "year": 2025
   },
   {
     "code": "OSO25",
-    "name": "UNIOSUN Osogbo · Jul 2025"
+    "name": "UNIOSUN Osogbo · Jul 2025",
+    "school": "UNIOSUN",
+    "place": "Osogbo",
+    "month": "July",
+    "year": 2025
   },
   {
     "code": "ENU25",
-    "name": "UNN Enugu · Apr 2025"
+    "name": "UNN Enugu · Apr 2025",
+    "school": "UNN",
+    "place": "Enugu",
+    "month": "April",
+    "year": 2025
   },
   {
     "code": "ENU23",
-    "name": "UNN Enugu · Aug 2023"
+    "name": "UNN Enugu · Aug 2023",
+    "school": "UNN",
+    "place": "Enugu",
+    "month": "August",
+    "year": 2023
   },
   {
     "code": "LCU25",
-    "name": "Lead City University · Jun 2025"
+    "name": "Lead City University · Jun 2025",
+    "school": "Lead City University",
+    "place": "Ibadan",
+    "month": "June",
+    "year": 2025
   },
   {
     "code": "GRE25",
-    "name": "Gregory University · Apr 2025"
+    "name": "Gregory University · Apr 2025",
+    "school": "Gregory University",
+    "place": "Uturu",
+    "month": "April",
+    "year": 2025
   },
   {
     "code": "X",

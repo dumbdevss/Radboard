@@ -11,13 +11,16 @@ const globalForDb = globalThis as unknown as { radboardPool?: Pool };
 function pool(): Pool {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
   globalForDb.radboardPool ??= new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: strictSsl(process.env.DATABASE_URL),
     max: 5,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 15_000,
   });
   return globalForDb.radboardPool;
 }
+
+/** Neon URLs say sslmode=require; pg treats that as verify-full and warns. Ask for verify-full explicitly (same behaviour). */
+export const strictSsl = (url: string) => url.replace(/([?&])sslmode=(require|prefer|verify-ca)\b/, "$1sslmode=verify-full");
 
 export const dbConfigured = () => !!process.env.DATABASE_URL;
 

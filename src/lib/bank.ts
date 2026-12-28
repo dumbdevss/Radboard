@@ -40,9 +40,20 @@ export interface Topic {
   subject: string;
 }
 
+/** One past exam sitting that questions were collected from. */
 export interface Paper {
   code: string;
+  /** Original label, kept for reference. */
   name: string;
+  /** Host school's usual short name, e.g. UNIOSUN. Missing when the source didn't record it. */
+  school?: string;
+  place?: string;
+  month?: string;
+  year?: number;
+  /** "Resit", "First Professional", "Pre-registration (foreign-trained)". Missing for a main sitting. */
+  sitting?: string;
+  /** Paper type within a sitting, e.g. "Paper A". */
+  paper?: string;
 }
 
 export const questions = questionsJson as Question[];
@@ -61,7 +72,35 @@ export const getTopic = (id: string) => topicMap.get(id);
 /** The subject a question belongs to, through its topic. */
 export const subjectOf = (q: Question) => topicMap.get(q.topic)?.subject ?? "";
 export const topicsOf = (subjectId: string) => topics.filter((t) => t.subject === subjectId);
-export const paperName = (code: string) => paperMap.get(code)?.name ?? code;
+export const paperName = (code: string) => (paperMap.has(code) ? paperLabel(paperMap.get(code)!) : code);
+
+function examKind(p: Paper) {
+  if (!p.sitting) return "board exam";
+  if (p.sitting === "Resit") return "board exam (resit)";
+  if (p.sitting.startsWith("Pre-registration")) return `pre-registration exam${p.sitting.includes("(") ? " " + p.sitting.slice(p.sitting.indexOf("(")) : ""}`;
+  return `${p.sitting.toLowerCase()} exam`;
+}
+
+/**
+ * Plain-language label for where a question appeared, e.g. "July 2025 UNIOSUN board exam · Paper A".
+ * Says so when the source didn't record the school or year, rather than guessing.
+ */
+export function paperLabel(p: Paper): string {
+  const when = [p.month, p.year].filter(Boolean).join(" ");
+  const paper = p.paper ? ` · ${p.paper}` : "";
+  if (p.school && when) return `${when} ${p.school} ${examKind(p)}${paper}`;
+  if (when) return `${when} ${examKind(p)}${paper} (school not recorded)`;
+  return `Past board exam${paper} (school and year not recorded)`;
+}
+
+/** The papers a question appeared in, most recent first; papers without a date go last. */
+export function appearancesOf(q: Question): Paper[] {
+  const monthIndex = (m?: string) => (m ? new Date(`${m} 1, 2000`).getMonth() : -1);
+  return q.papers
+    .map((code) => paperMap.get(code))
+    .filter((p): p is Paper => !!p)
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || monthIndex(b.month) - monthIndex(a.month) || (a.school ? 0 : 1) - (b.school ? 0 : 1));
+}
 
 /** A question can be scored only if at least one option is marked correct. */
 export const isScorable = (q: Question) => q.answer.length > 0;
